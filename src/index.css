@@ -1,0 +1,539 @@
+/* Reset & Clean Grid Variables */
+:root {
+  /* Color Palette - Premium Rolex Style */
+  --bg-dark: #0f0f0f;
+  --bg-card: #161616;
+  --gold-primary: #cda250;      /* Authentic Antique Gold */
+  --gold-light: #f5e4bd;        /* Champagne gold */
+  --gold-muted: #8c6e3b;        /* Deep bronze gold */
+  --ivory-warm: #f6f5f0;        /* Warm luxury white/ivory */
+  --copper: #c37d45;            /* Premium Copper accent */
+  --saffron: #e65c00;           /* Sacred saffron */
+  --text-primary: #f6f5f0;      /* Ivory text */
+  --text-secondary: #a0a0a0;    /* Muted gray text */
+  --border-light: rgba(205, 162, 80, 0.15);
+  --border-medium: rgba(205, 162, 80, 0.35);
+  
+  /* Strict Luxury Fonts */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-accent: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Transitions & Spacing */
+  --transition-clean: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  --radius-sm: 2px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  
+  scroll-behavior: smooth;
+}
+
+/* Base Clean Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typography Rules - No overlap */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  color: var(--ivory-warm);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+.devanagari-heading {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--gold-primary);
+}
+
+.serif-sub {
+  font-family: var(--font-accent);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+/* Metallic Gold Shimmer & Glows */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.shimmer-gold {
+  background: linear-gradient(
+    90deg,
+    #cda250 0%,
+    #f5e4bd 25%,
+    #cda250 50%,
+    #f5e4bd 75%,
+    #cda250 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: goldShimmer 8s linear infinite;
+}
+
+.glow-gold {
+  filter: drop-shadow(0 0 10px rgba(205, 162, 80, 0.45));
+}
+
+.glow-gold-hover:hover {
+  filter: drop-shadow(0 0 15px rgba(205, 162, 80, 0.65));
+}
+
+/* Diya Flicker Animation (Realistic Flame Movement) */
+@keyframes flicker {
+  0% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
+  20% { transform: scale(1.05) rotate(1deg); opacity: 1; }
+  40% { transform: scale(0.95) rotate(-2deg); opacity: 0.9; }
+  60% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+  80% { transform: scale(0.9) rotate(-1deg); opacity: 0.85; }
+  100% { transform: scale(1) rotate(0deg); opacity: 0.95; }
+}
+
+.diya-flame-active {
+  animation: flicker 0.15s infinite alternate ease-in-out;
+  transform-origin: bottom center;
+}
+
+/* Double gold frame portrait layout */
+.double-gold-frame {
+  border: 1px solid var(--border-medium);
+  padding: 8px;
+  background-color: var(--bg-dark);
+  position: relative;
+  border-radius: var(--radius-md);
+}
+
+.double-gold-frame::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  border: 1px solid var(--gold-primary);
+  opacity: 0.7;
+  pointer-events: none;
+  border-radius: calc(var(--radius-md) - 4px);
+}
+
+/* Background pulse glow */
+.pulse-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(205, 162, 80, 0.05) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold-muted);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-primary);
+}
+
+/* Grid & Layout System - Max width 1400px & Large Whitespace */
+.container {
+  width: 95%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-spacing {
+  padding: 120px 0; /* Spacious padding representing Apple/Rolex luxury */
+  position: relative;
+}
+
+/* No rotation, perfectly straight layout borders */
+.luxury-image-container {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-dark);
+}
+
+.luxury-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: none !important; /* Block any active code-based rotation */
+}
+
+/* Antique Gold Button - Clean & Sharp */
+.btn-gold {
+  display: inline-block;
+  padding: 14px 36px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bg-dark);
+  background-color: var(--gold-primary);
+  border: 1px solid var(--gold-primary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-clean);
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-gold:hover {
+  background-color: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+/* Outlined Champagne Border Button */
+.btn-border {
+  display: inline-block;
+  padding: 13px 35px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  background-color: transparent;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-clean);
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-border:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-light);
+  background-color: rgba(205, 162, 80, 0.05);
+}
+
+/* Rolex Clean Card System */
+.luxury-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  transition: var(--transition-clean);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.luxury-card:hover {
+  border-color: var(--gold-primary);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Clean Paper Testimonials - Straight (no skew/tilt) */
+.luxury-testimonial-card {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 40px;
+  position: relative;
+  transition: var(--transition-clean);
+}
+
+.luxury-testimonial-card:hover {
+  border-color: var(--gold-primary);
+}
+
+/* Overlay & Modals */
+.overlay-blur {
+  backdrop-filter: blur(12px);
+  background-color: rgba(15, 15, 15, 0.9);
+}
+
+/* Bell ripple rings */
+@keyframes bellRipple {
+  0% {
+    transform: scale(0.9) translate(-50%, -50%);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.2) translate(-50%, -50%);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+/* Floating Aroma Particles (Saffron threads) */
+@keyframes floatSaffron {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.5;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-80px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.saffron-particle {
+  position: absolute;
+  width: 2px;
+  height: 10px;
+  background: linear-gradient(to top, var(--saffron), var(--gold-primary));
+  border-radius: 1px;
+  pointer-events: none;
+  animation: floatSaffron 6s infinite linear;
+}
+
+/* ==========================================
+   Vanilla CSS Layout Helpers (Replacements)
+   ========================================== */
+
+/* Flexbox Layouts */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.justify-start { justify-content: flex-start; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+.gap-6 { gap: 24px; }
+.gap-8 { gap: 32px; }
+.gap-10 { gap: 40px; }
+.gap-12 { gap: 48px; }
+.gap-16 { gap: 64px; }
+.flex-wrap { flex-wrap: wrap; }
+.shrink-0 { flex-shrink: 0; }
+.flex-grow { flex-grow: 1; }
+
+/* Grid Layouts */
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+
+@media (min-width: 768px) {
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:col-span-5 { grid-column: span 5 / span 5; }
+  .md\:col-span-7 { grid-column: span 7 / span 7; }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .lg\:col-span-5 { grid-column: span 5 / span 5; }
+  .lg\:col-span-7 { grid-column: span 7 / span 7; }
+  .lg\:col-span-12 { grid-column: span 12 / span 12; }
+}
+
+/* Margin and Padding Utilities */
+.mx-auto { margin-left: auto; margin-right: auto; }
+.mb-1 { margin-bottom: 4px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 12px; }
+.mb-4 { margin-bottom: 16px; }
+.mb-6 { margin-bottom: 24px; }
+.mb-8 { margin-bottom: 32px; }
+.mb-10 { margin-bottom: 40px; }
+.mb-16 { margin-bottom: 64px; }
+.mt-2 { margin-top: 8px; }
+.mt-4 { margin-top: 16px; }
+.mt-auto { margin-top: auto; }
+.p-2 { padding: 8px; }
+.p-3 { padding: 12px; }
+.p-4 { padding: 16px; }
+.p-6 { padding: 24px; }
+.p-8 { padding: 32px; }
+.px-3 { padding-left: 12px; padding-right: 12px; }
+.px-4 { padding-left: 16px; padding-right: 16px; }
+.px-6 { padding-left: 24px; padding-right: 24px; }
+.py-1 { padding-top: 4px; padding-bottom: 4px; }
+.py-2 { padding-top: 8px; padding-bottom: 8px; }
+.py-3 { padding-top: 12px; padding-bottom: 12px; }
+.py-12 { padding-top: 48px; padding-bottom: 48px; }
+.py-16 { padding-top: 64px; padding-bottom: 64px; }
+.pt-4 { padding-top: 16px; }
+.pt-6 { padding-top: 24px; }
+.pt-8 { padding-top: 32px; }
+.pt-20 { padding-top: 80px; }
+.pt-28 { padding-top: 112px; }
+.pb-8 { padding-bottom: 32px; }
+.pb-16 { padding-bottom: 64px; }
+
+/* Display & Responsiveness */
+.hidden { display: none; }
+@media (min-width: 768px) {
+  .md\:inline { display: inline; }
+}
+@media (min-width: 1024px) {
+  .lg\:flex { display: flex; }
+  .lg\:hidden { display: none; }
+}
+
+/* Width & Max Width */
+.w-full { width: 100%; }
+.max-w-xl { max-width: 36rem; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-3xl { max-width: 48rem; }
+.max-w-md { max-width: 28rem; }
+.w-screen { width: 100vw; }
+
+/* Positions & Overlays */
+.fixed { position: fixed; }
+.absolute { position: absolute; }
+.relative { position: relative; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.inset-y-0 { top: 0; bottom: 0; }
+.right-0 { right: 0; }
+.top-0 { top: 0; }
+.left-0 { left: 0; }
+.z-0 { z-index: 0; }
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.z-30 { z-index: 30; }
+.z-50 { z-index: 50; }
+
+/* Borders & Rounded */
+.border-b { border-bottom: 1px solid var(--border-light); }
+.border-t { border-top: 1px solid var(--border-light); }
+.border-l { border-left: 1px solid var(--border-light); }
+.border { border: 1px solid var(--border-light); }
+.rounded-full { border-radius: 9999px; }
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded-2xl { border-radius: 16px; }
+
+/* Aspect ratio & object cover */
+.aspect-square { aspect-ratio: 1 / 1; }
+.aspect-\[4\/3\] { aspect-ratio: 4 / 3; }
+.aspect-\[4\/5\] { aspect-ratio: 4 / 5; }
+.object-cover { object-fit: cover; }
+.overflow-hidden { overflow: hidden; }
+
+/* Styling details */
+.bg-black { background-color: #000; }
+.bg-black\/40 { background-color: rgba(0, 0, 0, 0.4); }
+.bg-black\/60 { background-color: rgba(0, 0, 0, 0.6); }
+.bg-black\/70 { background-color: rgba(0, 0, 0, 0.7); }
+.bg-black\/80 { background-color: rgba(0, 0, 0, 0.8); }
+.bg-black\/85 { background-color: rgba(0, 0, 0, 0.85); }
+.bg-black\/95 { background-color: rgba(0, 0, 0, 0.95); }
+.bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }
+.opacity-15 { opacity: 0.15; }
+.opacity-30 { opacity: 0.3; }
+.opacity-60 { opacity: 0.6; }
+.opacity-80 { opacity: 0.8; }
+.opacity-85 { opacity: 0.85; }
+.opacity-90 { opacity: 0.9; }
+
+/* Typography modifiers */
+.text-white { color: #faf9f6; }
+.text-gray-400 { color: #a0a0a0; }
+.text-gray-500 { color: #707070; }
+.uppercase { text-transform: uppercase; }
+.tracking-widest { letter-spacing: 0.25em; }
+.tracking-wider { letter-spacing: 0.15em; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-serif { font-family: var(--font-heading); }
+.italic { font-style: italic; }
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.cursor-pointer { cursor: pointer; }
+.block { display: block; }
+.no-underline { text-decoration: none; }
+.transition-colors { transition: color 0.3s ease, background-color 0.3s ease; }
+.transition-all { transition: all 0.3s ease; }
+.duration-300 { transition-duration: 300ms; }
+.duration-500 { transition-duration: 500ms; }
+.duration-700 { transition-duration: 700ms; }
+.duration-\[3000ms\] { transition-duration: 3000ms; }
+.duration-\[6000ms\] { transition-duration: 6000ms; }
+.duration-\[10000ms\] { transition-duration: 10000ms; }
+.scale-100 { transform: scale(1); }
+.scale-105 { transform: scale(1.05); }
+.scale-110 { transform: scale(1.1); }
+.hover\:scale-105:hover { transform: scale(1.05); }
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.no-list { list-style: none; }
+.list-none { list-style: none; }
+.leading-relaxed { line-height: 1.625; }
+.leading-loose { line-height: 2; }
+.leading-tight { line-height: 1.25; }
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.875rem; }
+.text-base { font-size: 1rem; }
+.text-lg { font-size: 1.125rem; }
+.text-xl { font-size: 1.25rem; }
+.text-2xl { font-size: 1.5rem; }
+.text-3xl { font-size: 1.875rem; }
+.text-4xl { font-size: 2.25rem; }
+.text-5xl { font-size: 3rem; }
+.text-7xl { font-size: 4.5rem; }
+
+/* Custom Drawer Animations helper */
+.translate-x-full { transform: translateX(100%); }
+.translate-x-0 { transform: translateX(0); }
+.backdrop-blur-md { backdrop-filter: blur(12px); }
+.backdrop-blur-lg { backdrop-filter: blur(16px); }
