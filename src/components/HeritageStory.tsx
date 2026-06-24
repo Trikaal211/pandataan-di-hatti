@@ -20,7 +20,7 @@ export const HeritageStory: React.FC = () => {
               <div className="border border-[#cda250]/20 p-3 rounded-lg bg-[#0f0f0f] shadow-xl">
                 <div className="relative border border-[#cda250]/40 overflow-hidden rounded bg-black aspect-[4/3]">
                   <img 
-                    src="/assets/hero_background.png" 
+                    src="/assets/hero_background.webp" 
                     alt="Heritage shopfront in the evening" 
                     className="w-full h-full object-cover opacity-85 transition-opacity duration-300 hover:opacity-100" 
                     style={{ transform: "none" }} // Strictly straight

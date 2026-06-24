@@ -26,7 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-[#cda250]/15 backdrop-blur-md bg-black/75 py-4 px-6 md:px-12 transition-all duration-300">
+    <nav className="navbar">
       <div className="max-w-[1400px] mx-auto flex items-center justify-between">
         
         {/* Brand Name & SVG Logo - Rolex Style */}
@@ -89,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <a
               key={item.name}
               href={item.href}
-              className="font-['Inter'] text-xs font-semibold tracking-wider text-gray-400 hover:text-[#cda250] no-underline transition-colors duration-300"
+              className="desktop-menu-link"
             >
               {item.name}
             </a>
@@ -101,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Sound Toggle */}
           <button
             onClick={onToggleSound}
-            className="p-2 border border-[#cda250]/20 rounded-sm hover:border-[#cda250] hover:bg-[#cda250]/5 text-[#cda250] transition-all duration-300 cursor-pointer"
+            className="nav-icon-btn"
             title={isSoundOn ? "Mute Ambient" : "Enable Ambient"}
           >
             {isSoundOn ? <Bell size={16} /> : <BellOff size={16} />}
@@ -110,10 +110,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Brass Plate Cart Trigger */}
           <button
             onClick={onOpenPlate}
-            className="relative flex items-center gap-2 px-4 py-2 border border-[#cda250]/30 rounded-sm bg-black hover:border-[#cda250] text-[#cda250] transition-all duration-300 cursor-pointer"
+            className="nav-cart-btn"
           >
             <ShoppingBag size={16} />
-            <span className="font-['Inter'] text-xs font-semibold tracking-wider hidden md:inline">
+            <span className="nav-cart-text">
               BRASS PLATE
             </span>
             <AnimatePresence>
@@ -122,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   exit={{ scale: 0 }}
-                  className="absolute -top-1.5 -right-1.5 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-[#c37d45] text-[9px] font-bold text-white shadow-md"
+                  className="nav-cart-badge"
                 >
                   {plateCount}
                 </motion.span>
@@ -133,7 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Mobile Menu Toggle */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 text-gray-400 hover:text-[#cda250] transition-colors cursor-pointer"
+            className="mobile-toggle-btn"
           >
             {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -148,14 +148,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="lg:hidden absolute top-full left-0 right-0 border-t border-b border-[#cda250]/15 bg-[#161616] backdrop-blur-lg flex flex-col py-6 px-8 gap-4"
+            className="mobile-menu-drawer"
           >
             {navItems.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className="font-['Inter'] text-xs font-semibold tracking-widest text-[#faf9f6]/95 hover:text-[#cda250] no-underline py-3 border-b border-white/5"
+                className="mobile-menu-link"
               >
                 {item.name}
               </a>

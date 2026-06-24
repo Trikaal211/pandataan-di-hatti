@@ -77,7 +77,8 @@ export const BrassPlateDrawer: React.FC<BrassPlateDrawerProps> = ({
           />
 
           {/* Drawer Container */}
-          <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
+          {/* Drawer Container */}
+          <div className="cart-drawer-container">
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
@@ -85,10 +86,10 @@ export const BrassPlateDrawer: React.FC<BrassPlateDrawerProps> = ({
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
               className="w-screen max-w-md"
             >
-              <div className="h-full flex flex-col bg-[#161616] border-l border-[#cda250]/20 shadow-2xl relative">
+              <div className="cart-drawer-inner">
                 
                 {/* Drawer Header */}
-                <div className="p-6 border-b border-[#cda250]/20 flex items-center justify-between">
+                <div className="p-6 border-b flex items-center justify-between">
                   <div className="flex items-center gap-3 text-[#cda250]">
                     <ShoppingBag size={18} />
                     <span className="font-['Playfair_Display'] text-lg font-semibold tracking-wider">
@@ -97,7 +98,7 @@ export const BrassPlateDrawer: React.FC<BrassPlateDrawerProps> = ({
                   </div>
                   <button
                     onClick={onClose}
-                    className="p-2 border border-[#cda250]/20 hover:border-[#cda250] text-[#cda250] hover:text-white rounded-sm transition-colors cursor-pointer"
+                    className="cart-close-btn"
                   >
                     <X size={16} />
                   </button>
@@ -125,10 +126,10 @@ export const BrassPlateDrawer: React.FC<BrassPlateDrawerProps> = ({
                     itemsList.map(({ item, qty }) => (
                       <div
                         key={item.id}
-                        className="flex gap-4 p-4 border border-[#cda250]/15 bg-black/30 rounded-sm relative group hover:border-[#cda250]/30 transition-all duration-300"
+                        className="cart-item-card"
                       >
                         {/* Sweet Mini Thumbnail */}
-                        <div className="w-16 h-16 rounded-sm overflow-hidden bg-black shrink-0 border border-[#cda250]/15">
+                        <div className="cart-item-img-wrapper">
                           <img
                             src={item.image}
                             alt={item.name}
@@ -139,27 +140,27 @@ export const BrassPlateDrawer: React.FC<BrassPlateDrawerProps> = ({
                         {/* Details */}
                         <div className="flex-grow flex flex-col justify-between">
                           <div>
-                            <h4 className="font-['Playfair_Display'] text-sm text-white group-hover:text-[#cda250] transition-colors duration-300">
+                            <h4 className="cart-item-title">
                               {item.name}
                             </h4>
-                            <span className="text-xs text-[#cda250] font-['Inter'] font-semibold">
+                            <span className="cart-item-price">
                               {item.price}
                             </span>
                           </div>
 
                           {/* Quantity & Delete Controls */}
                           <div className="flex items-center justify-between mt-3">
-                            <div className="flex items-center border border-[#cda250]/30 rounded-sm overflow-hidden">
+                            <div className="cart-qty-wrapper">
                               <button
                                 onClick={() => onUpdateQty(item.id, -1)}
-                                className="px-2 py-1 bg-black/60 text-[#cda250] hover:bg-[#cda250] hover:text-black transition-colors cursor-pointer"
+                                className="cart-qty-btn"
                               >
                                 <Minus size={9} />
                               </button>
-                              <span className="px-3 text-xs text-white font-['Inter'] font-semibold">{qty} kg</span>
+                              <span className="cart-qty-text">{qty} kg</span>
                               <button
                                 onClick={() => onUpdateQty(item.id, 1)}
-                                className="px-2 py-1 bg-black/60 text-[#cda250] hover:bg-[#cda250] hover:text-black transition-colors cursor-pointer"
+                                className="cart-qty-btn"
                               >
                                 <Plus size={9} />
                               </button>
@@ -195,7 +196,7 @@ export const BrassPlateDrawer: React.FC<BrassPlateDrawerProps> = ({
                     {/* Inquiry Form details */}
                     <form onSubmit={handleSendWhatsApp} className="space-y-4">
                       <div>
-                        <label className="block font-['Inter'] text-[10px] tracking-wider text-gray-500 font-semibold mb-1">
+                        <label className="cart-label">
                           YOUR NAME *
                         </label>
                         <input
@@ -204,12 +205,12 @@ export const BrassPlateDrawer: React.FC<BrassPlateDrawerProps> = ({
                           value={userName}
                           onChange={(e) => setUserName(e.target.value)}
                           placeholder="e.g. Ramesh Sharma"
-                          className="w-full bg-black/80 border border-[#cda250]/30 rounded-sm px-3 py-2 text-sm text-white focus:outline-none focus:border-[#cda250] placeholder-gray-600 font-serif"
+                          className="cart-input"
                         />
                       </div>
 
                       <div>
-                        <label className="block font-['Inter'] text-[10px] tracking-wider text-gray-500 font-semibold mb-1">
+                        <label className="cart-label">
                           SPECIAL INSTRUCTION (e.g. Less Sweet)
                         </label>
                         <textarea
@@ -217,7 +218,7 @@ export const BrassPlateDrawer: React.FC<BrassPlateDrawerProps> = ({
                           value={userNote}
                           onChange={(e) => setUserNote(e.target.value)}
                           placeholder="e.g. Wrap in brass-themed boxes..."
-                          className="w-full bg-black/80 border border-[#cda250]/30 rounded-sm px-3 py-2 text-sm text-white focus:outline-none focus:border-[#cda250] placeholder-gray-600 font-serif resize-none"
+                          className="cart-input resize-none"
                         />
                       </div>
 

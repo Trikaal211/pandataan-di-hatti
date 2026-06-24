@@ -106,7 +106,7 @@ export const BrahminHeritage: React.FC<BrahminHeritageProps> = ({ isSoundOn }) =
               {/* Pooja Background Art Overlay (Static & Straight) */}
               <div className="absolute inset-0 opacity-15 pointer-events-none rounded-2xl">
                 <img 
-                  src="/assets/sacred_pooja.png" 
+                  src="/assets/sacred_pooja.webp" 
                   alt="Pooja ritual utensils details" 
                   className="w-full h-full object-cover scale-100" 
                   style={{ transform: "none" }}

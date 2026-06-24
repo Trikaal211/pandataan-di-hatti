@@ -8,7 +8,7 @@ export const HamirpurPride: React.FC = () => {
       <div 
         className="absolute inset-0 bg-cover bg-center z-0 scale-100"
         style={{ 
-          backgroundImage: "url('/assets/hamirpur_mountains.png')",
+          backgroundImage: "url('/assets/hamirpur_mountains.webp')",
           transform: "none",
         }}
       />

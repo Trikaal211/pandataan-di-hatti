@@ -49,7 +49,7 @@ export const OwnerLegacy: React.FC = () => {
               <div className="border border-[#cda250]/20 p-3 rounded-lg bg-[#0f0f0f] shadow-xl">
                 <div className="relative border border-[#cda250]/40 overflow-hidden rounded bg-black aspect-[4/5]">
                   <img 
-                    src="/assets/respected_owner.png" 
+                    src="/assets/respected_owner.webp" 
                     alt="Pandit Ram Prasad Sharma standing inside the shop" 
                     className="w-full h-full object-cover opacity-90 transition-opacity duration-300 hover:opacity-100" 
                     style={{ transform: "none" }} // Strictly straight

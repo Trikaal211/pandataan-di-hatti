@@ -138,7 +138,7 @@ export const Hero: React.FC<HeroProps> = ({ onScrollToMenu, onScrollToLegacy }) 
           <div className="w-full double-gold-frame shadow-[0_20px_50px_rgba(0,0,0,0.7)] bg-[#161616]">
             <div className="w-full aspect-[4/3] rounded overflow-hidden">
               <img
-                src="/assets/hero_besan_composition.png"
+                src="/assets/hero_besan_composition.webp"
                 alt="Breathtaking composition of fresh yellow stone-ground Besan, A2 Desi Ghee laddus, and milk barfi in brass bowls"
                 className="w-full h-full object-cover opacity-90 transition-opacity duration-300 hover:opacity-100"
                 style={{
