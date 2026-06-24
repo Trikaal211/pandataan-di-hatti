@@ -121,17 +121,15 @@ export const Specialities: React.FC<SpecialitiesProps> = ({
                       </span>
 
                       {addedCount > 0 ? (
-                        <div className="flex items-center border border-[#cda250]/30 rounded-sm overflow-hidden bg-black/40">
+                        <div className="card-qty-counter">
                           <button
                             onClick={() => onUpdateQty(item.id, -1)}
-                            className="px-2.5 py-1 bg-transparent text-[#cda250] hover:bg-[#cda250] hover:text-black transition-colors cursor-pointer text-xs font-bold"
                           >
                             -
                           </button>
-                          <span className="px-3 text-xs text-white font-['Inter'] font-semibold">{addedCount} kg</span>
+                          <span>{addedCount} kg</span>
                           <button
                             onClick={() => onAddToPlate(item.id)}
-                            className="px-2.5 py-1 bg-transparent text-[#cda250] hover:bg-[#cda250] hover:text-black transition-colors cursor-pointer text-xs font-bold"
                           >
                             +
                           </button>
@@ -139,7 +137,7 @@ export const Specialities: React.FC<SpecialitiesProps> = ({
                       ) : (
                         <button
                           onClick={() => onAddToPlate(item.id)}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs font-['Inter'] font-semibold tracking-wider border border-[#cda250]/40 text-[#cda250] hover:bg-[#cda250] hover:text-black transition-all cursor-pointer"
+                          className="btn-add-plate"
                         >
                           <Plus size={13} />
                           <span>ADD TO PLATE</span>

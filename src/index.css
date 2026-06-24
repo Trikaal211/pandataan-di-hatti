@@ -902,3 +902,266 @@ button {
   box-shadow: 0 0 10px rgba(205, 162, 80, 0.2);
 }
 
+/* Stylish Add to Plate Buttons */
+.btn-add-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition-clean);
+  background: rgba(205, 162, 80, 0.04);
+  border: 1px solid var(--border-medium);
+  color: var(--gold-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-add-plate:hover {
+  background: var(--gold-primary);
+  color: var(--bg-dark);
+  border-color: var(--gold-primary);
+  box-shadow: 0 4px 15px rgba(205, 162, 80, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-add-plate:active {
+  transform: translateY(0);
+}
+
+.btn-add-plate.added {
+  background: rgba(205, 162, 80, 0.12);
+  border-color: var(--gold-primary);
+  color: var(--gold-light);
+  box-shadow: inset 0 0 10px rgba(205, 162, 80, 0.15);
+}
+
+.btn-add-plate.added:hover {
+  background: var(--gold-primary);
+  color: var(--bg-dark);
+  box-shadow: 0 4px 15px rgba(205, 162, 80, 0.35);
+}
+
+/* Premium Card Quantity Counter */
+.card-qty-counter {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--gold-primary);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: rgba(205, 162, 80, 0.05);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.card-qty-counter button {
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--gold-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-clean);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-qty-counter button:hover {
+  background: var(--gold-primary);
+  color: var(--bg-dark);
+}
+
+.card-qty-counter span {
+  padding: 0 12px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ivory-warm);
+}
+
+/* Premium Specialty Modal Details Layout */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+@media (min-width: 768px) {
+  .modal-overlay {
+    padding: 24px;
+  }
+}
+
+.modal-inner {
+  position: relative;
+  width: 100%;
+  max-width: 896px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .modal-inner {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/* Modal Close Button */
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 40;
+  padding: 10px;
+  background-color: rgba(0, 0, 0, 0.75);
+  border: 1px solid var(--border-medium);
+  color: var(--gold-primary);
+  border-radius: var(--radius-sm);
+  transition: var(--transition-clean);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.modal-close-btn:hover {
+  background-color: var(--gold-primary);
+  border-color: var(--gold-primary);
+  color: var(--bg-dark);
+  box-shadow: 0 0 15px rgba(205, 162, 80, 0.35);
+}
+
+.modal-image-col {
+  position: relative;
+  height: 250px;
+  background-color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .modal-image-col {
+    grid-column: span 5 / span 5;
+    height: 100%;
+    min-height: 400px;
+  }
+}
+
+.modal-tag {
+  background-color: var(--gold-primary);
+  color: var(--bg-dark);
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  padding: 4px 12px;
+  text-transform: uppercase;
+  align-self: flex-start;
+  border-radius: var(--radius-sm);
+}
+
+.modal-details-col {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+@media (min-width: 768px) {
+  .modal-details-col {
+    grid-column: span 7 / span 7;
+    padding: 40px;
+  }
+}
+
+.modal-desc {
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.modal-indicator-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(205, 162, 80, 0.12);
+  border-radius: var(--radius-sm);
+}
+
+.modal-indicator-label {
+  font-family: var(--font-body);
+  font-size: 9px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.modal-indicator-val {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  color: var(--ivory-warm);
+}
+
+.modal-section-title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: var(--gold-primary);
+  margin-bottom: 8px;
+}
+
+.modal-section-text {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.modal-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-light);
+}
+
+@media (min-width: 640px) {
+  .modal-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+

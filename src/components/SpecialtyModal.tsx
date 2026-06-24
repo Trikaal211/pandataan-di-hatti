@@ -22,7 +22,7 @@ export const SpecialtyModal: React.FC<SpecialtyModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 overflow-y-auto">
+      <div className="modal-overlay">
         {/* Backdrop overlay */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -38,18 +38,18 @@ export const SpecialtyModal: React.FC<SpecialtyModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.98, y: 15 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
-          className="relative w-full max-w-4xl bg-[#161616] border border-[#cda250]/20 rounded-lg shadow-[0_25px_60px_rgba(0,0,0,0.8)] overflow-hidden z-10 grid grid-cols-1 md:grid-cols-12"
+          className="modal-inner"
         >
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 z-30 p-2 bg-black/80 hover:bg-[#cda250]/20 border border-[#cda250]/30 text-[#cda250] hover:text-[#faf9f6] rounded-sm transition-all duration-300 cursor-pointer"
+            className="modal-close-btn"
           >
-            <X size={16} />
+            <X size={18} />
           </button>
 
           {/* Left Side: Image display (No rotation) */}
-          <div className="md:col-span-5 relative h-[250px] md:h-full bg-black flex items-center justify-center">
+          <div className="modal-image-col">
             <img
               src={item.image}
               alt={item.name}
@@ -60,7 +60,7 @@ export const SpecialtyModal: React.FC<SpecialtyModalProps> = ({
             
             {/* Tag details */}
             <div className="absolute bottom-6 left-6 right-6 flex flex-col gap-2">
-              <span className="bg-[#cda250] text-black font-['Inter'] text-[9px] font-bold tracking-[0.2em] px-3 py-1 uppercase self-start rounded-sm">
+              <span className="modal-tag">
                 {item.tag}
               </span>
               <h2 className="font-['Playfair_Display'] text-2xl text-white font-normal leading-tight">
@@ -70,18 +70,18 @@ export const SpecialtyModal: React.FC<SpecialtyModalProps> = ({
           </div>
 
           {/* Right Side: Heritage Details & Description */}
-          <div className="md:col-span-7 p-6 md:p-10 flex flex-col justify-between max-h-[85vh] overflow-y-auto">
+          <div className="modal-details-col">
             <div>
               {/* Header Slogan */}
               <div className="mb-4">
-                <span className="font-['Cormorant_Garamond'] text-[#cda250] italic text-xl">
+                <span className="serif-sub text-lg">
                   स्वाद में बसी परंपरा
                 </span>
                 <div className="h-[1px] w-12 bg-[#cda250]/30 mt-1" />
               </div>
 
               {/* Description Paragraph */}
-              <div className="font-['Inter'] text-[#a0a0a0] leading-relaxed text-sm space-y-4 mb-6">
+              <div className="modal-desc space-y-4 mb-6">
                 <p>{item.details}</p>
                 <p className="font-['Cormorant_Garamond'] text-[#faf9f6]/95 text-base italic">
                   "Every batch is crafted with traditional Brahmin purity using fresh raw ingredients."
@@ -89,55 +89,55 @@ export const SpecialtyModal: React.FC<SpecialtyModalProps> = ({
               </div>
 
               {/* Purity Indicator Grid */}
-              <div className="grid grid-cols-2 gap-4 mb-6">
-                <div className="flex items-center gap-3 p-3 bg-white/5 border border-[#cda250]/10 rounded-sm">
+              <div className="modal-grid">
+                <div className="modal-indicator-card">
                   <Leaf className="text-[#cda250] shrink-0" size={16} />
                   <div className="flex flex-col">
-                    <span className="font-['Inter'] text-[9px] text-gray-500 uppercase tracking-wider">Purity</span>
-                    <span className="font-['Playfair_Display'] text-xs text-white">100% cow Ghee</span>
+                    <span className="modal-indicator-label">Purity</span>
+                    <span className="modal-indicator-val">100% cow Ghee</span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 p-3 bg-white/5 border border-[#cda250]/10 rounded-sm">
+                <div className="modal-indicator-card">
                   <Sparkles className="text-[#cda250] shrink-0" size={16} />
                   <div className="flex flex-col">
-                    <span className="font-['Inter'] text-[9px] text-gray-500 uppercase tracking-wider">Methods</span>
-                    <span className="font-['Playfair_Display'] text-xs text-white">Traditional chakki</span>
+                    <span className="modal-indicator-label">Methods</span>
+                    <span className="modal-indicator-val">Traditional chakki</span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 p-3 bg-white/5 border border-[#cda250]/10 rounded-sm">
+                <div className="modal-indicator-card">
                   <Heart className="text-[#cda250] shrink-0" size={16} />
                   <div className="flex flex-col">
-                    <span className="font-['Inter'] text-[9px] text-gray-500 uppercase tracking-wider">Preservatives</span>
-                    <span className="font-['Playfair_Display'] text-xs text-white">Zero chemicals</span>
+                    <span className="modal-indicator-label">Preservatives</span>
+                    <span className="modal-indicator-val">Zero chemicals</span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 p-3 bg-white/5 border border-[#cda250]/10 rounded-sm">
+                <div className="modal-indicator-card">
                   <span className="text-[#cda250] shrink-0 font-['Playfair_Display'] text-sm">ॐ</span>
                   <div className="flex flex-col">
-                    <span className="font-['Inter'] text-[9px] text-gray-500 uppercase tracking-wider">Authentic</span>
-                    <span className="font-['Playfair_Display'] text-xs text-white">Estd. 1947 recipe</span>
+                    <span className="modal-indicator-label">Authentic</span>
+                    <span className="modal-indicator-val">Estd. 1947 recipe</span>
                   </div>
                 </div>
               </div>
 
               {/* Ingredients List */}
               <div className="border-t border-[#cda250]/15 pt-6 mb-6">
-                <h4 className="font-['Playfair_Display'] text-sm tracking-wider text-[#cda250] mb-2">
+                <h4 className="modal-section-title">
                   Sacred Ingredients
                 </h4>
-                <p className="text-xs text-gray-400 font-['Inter'] leading-relaxed">
+                <p className="modal-section-text">
                   Superfine ground dal besan, premium cow butterfat ghee, organic cardamom seed pods, whole almonds, pistachios, cane sugar, and edible silver leaf (vark).
                 </p>
               </div>
             </div>
 
             {/* Price & Action */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-[#cda250]/15">
+            <div className="modal-footer">
               <div className="flex flex-col">
-                <span className="font-['Inter'] text-[10px] text-gray-500 uppercase tracking-wider">Estimated Price</span>
+                <span className="modal-indicator-label">Estimated Price</span>
                 <span className="font-['Playfair_Display'] text-2xl text-[#cda250] font-semibold">
                   {item.price}
                 </span>
@@ -146,11 +146,7 @@ export const SpecialtyModal: React.FC<SpecialtyModalProps> = ({
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => onAddToPlate(item.id)}
-                  className={`flex items-center gap-2 px-4 py-3 rounded-sm text-xs font-['Inter'] font-semibold tracking-wider border cursor-pointer transition-all duration-300 ${
-                    addedCount > 0
-                      ? "bg-[#cda250]/10 border-[#cda250] text-[#cda250]"
-                      : "bg-transparent border-[#cda250] text-[#cda250] hover:bg-[#cda250]/5"
-                  }`}
+                  className={`btn-add-plate ${addedCount > 0 ? "added" : ""}`}
                 >
                   <ShoppingBag size={14} />
                   <span>
